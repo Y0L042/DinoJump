@@ -2,6 +2,8 @@
 #define TOUCH_MODULES_CST_SELF
 #define ESP_ARDUINO_VERSION_MAJOR 3
 
+#define RENDER_MT 1
+
 #include <Arduino.h>
 #include <Arduino_GFX_Library.h>
 #include <TouchLib.h>
@@ -135,15 +137,17 @@ void setup()
 
     init();
 
+#if RENDER_MT
     xTaskCreatePinnedToCore(
         system_render,       //Function to implement the task
         "render", //Name of the task
         8192,       //Stack size in words
         NULL,       //Task input parameter
-        1,          //Priority of the task
+        (3 | portPRIVILEGE_BIT),          //Priority of the task
         NULL,       //Task handle.
-        0           //Core where the task should run
+        1           //Core where the task should run
     );
+#endif
 
     prev_time_us = esp_timer_get_time();
 }
@@ -207,6 +211,9 @@ void loop(void)
         render_time_tracker = 0;
         canvas->queueFlush();
 
+#if !RENDER_MT
+        system_render(nullptr);
+#endif
         frame_count = frame_count + 1;
     }
     t.Stop();
@@ -225,8 +232,10 @@ bool render_callback(esp_lcd_panel_io_handle_t handle, esp_lcd_panel_io_event_da
 
 void system_render(void*)
 {
+#if RENDER_MT
     while (1)
     {
+#endif
         if (drawComplete)
         {
             drawComplete = false;
@@ -234,7 +243,9 @@ void system_render(void*)
             canvas->flush();
         }
         vTaskDelay(pdMS_TO_TICKS(10));
+#if RENDER_MT
     }
+#endif
 }
 
 /* ---------------------------------------------------------------------------*/
