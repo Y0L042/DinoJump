@@ -1,0 +1,33 @@
+#ifndef _ASSETTYPES_H_
+#define _ASSETTYPES_H_
+
+typedef enum AssetTypes
+{
+    ASSET_TYPE_UNKNOWN = -2,
+    ASSET_TYPE_IMAGE = 0,
+    ASSET_TYPE_VIDEO,
+    ASSET_TYPE_AUDIO,
+    ASSET_TYPE_MODEL,
+    ASSET_TYPE_SPRITE
+} AssetTypes;
+
+typedef enum AssetExt
+{
+    ASSET_EXT_UNKNOWN = -1,
+    ASSET_EXT_PNG = 0,
+    ASSET_EXT_JPEG,
+    ASSET_EXT_BMP,
+    ASSET_EXT_GIF,
+    ASSET_EXT_WAV,
+    ASSET_EXT_MP3,
+    ASSET_EXT_OGG,
+    ASSET_EXT_MP4,
+    ASSET_EXT_AVI,
+    ASSET_EXT_MOV,
+    ASSET_EXT_GLB,
+    ASSET_EXT_GLTF,
+    ASSET_EXT_OBJ,
+    ASSET_EXT_ASEPRITE
+} AssetExt;
+
+#endif /* _ASSETTYPES_H_ */

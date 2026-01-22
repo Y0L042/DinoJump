@@ -1,0 +1,23 @@
+# Asset Conversion Script Dependencies
+
+# Core dependencies (required for image conversion)
+Pillow>=10.0.0
+
+# Serial communication
+pyserial>=3.5
+
+# Optional dependencies for specific converters
+# Uncomment the ones you need:
+
+# Audio conversion (MP3, OGG)
+# pydub>=0.25.1
+
+# Video processing (MP4, AVI, MOV)
+# opencv-python>=4.8.0
+
+# 3D model parsing (GLB, GLTF, OBJ)
+# trimesh>=4.0.0
+# pygltflib>=1.16.0
+
+# Note: Sprite converter (Aseprite) has no external dependencies
+# For better Aseprite support, export files to PNG using Aseprite CLI first

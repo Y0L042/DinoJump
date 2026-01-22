@@ -1,0 +1,29 @@
+{
+  "window_geometry": "1920x1127+156+186",
+  "last_port": "COM11",
+  "last_baudrate": "115200",
+  "auto_reconnect": true,
+  "line_ending": "\\n",
+  "timestamp_enabled": true,
+  "hex_display": false,
+  "autoscroll": true,
+  "capture_paused": false,
+  "capture_rules": [
+    {
+      "name": "Loop Time",
+      "pattern": "Loop Time: ([\\d.]+) ms"
+    },
+    {
+      "name": "Physics Time",
+      "pattern": "Physics While Time: ([\\d.]+) ms"
+    },
+    {
+      "name": "Render Time",
+      "pattern": "Render if Time: ([\\d.]+) ms"
+    },
+    {
+      "name": "Update Time",
+      "pattern": "Update\\(\\) Time: ([\\d.]+) ms"
+    }
+  ]
+}
